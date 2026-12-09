@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vulcano</title></head>
+<body style="font-family:Arial,sans-serif;text-align:center;padding-top:40px;color:#2B2B2E">
+<p>Abrindo o WhatsApp da Junsoft…</p>
+<script>
+var FONE = '554530552207';
+// URL do Apps Script da planilha de cliques. Vazio = não registra, só redireciona.
+var PLANILHA = '';
+var MSG = {
+  ex_clientes_msg01: 'Sou ex-cliente Vulcano e quero saber da condição para voltar.',
+  base_contratada_msg01: 'Quero mais informações sobre o Vulcano. (cód. BDV12)'
+};
+var q = new URLSearchParams(location.search);
+if (PLANILHA) {
+  var dados = new URLSearchParams();
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
+    dados.append(k, q.get(k) || '');
+  });
+  try { navigator.sendBeacon(PLANILHA, dados); } catch (e) {}
+}
+var texto = MSG[q.get('utm_content')] || 'Quero mais informações sobre o Vulcano.';
+setTimeout(function () {
+  location.replace('https://wa.me/' + FONE + '?text=' + encodeURIComponent(texto));
+}, 300);
+</script>
+<noscript><a href="https://wa.me/554530552207">Falar com a Junsoft no WhatsApp</a></noscript>
+</body>
+</html>
